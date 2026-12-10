@@ -118,5 +118,19 @@ class BinaryHeap:
         """Check if a task_id is in the heap."""
         return task_id in self.task_indices
 
+    def update_priority(self, task_id, new_priority):
+        """Update the priority of an existing task and restore heap order."""
+        if task_id not in self.task_indices:
+            return False
+
+        index = self.task_indices[task_id]
+        _, _, task_obj = self.heap[index]
+        new_val = self.priority_map.get(new_priority, 1)
+
+        self.heap[index] = (new_val, task_id, task_obj)
+        self._heapify_up(index)
+        self._heapify_down(index)
+        return True
+
 
 

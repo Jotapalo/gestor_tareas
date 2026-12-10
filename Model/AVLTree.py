@@ -108,35 +108,35 @@ class AVLTree:
             return self._search_recursive(node.right, task_id)
     
     def delete(self, task_id):
-        """Delete a task from the AVL tree by ID. Returns the deleted task or None."""
-        self.root = self._delete_recursive(self.root, task_id)
-    
+        """Delete a task from the AVL tree by ID. Returns True if deleted, False otherwise."""
+        self.root, deleted = self._delete_recursive(self.root, task_id)
+        return deleted
+
     def _delete_recursive(self, node, task_id):
         if node is None:
-            return None
-        
+            return None, False
+
         if task_id < node.task_id:
-            node.left = self._delete_recursive(node.left, task_id)
+            node.left, deleted = self._delete_recursive(node.left, task_id)
         elif task_id > node.task_id:
-            node.right = self._delete_recursive(node.right, task_id)
+            node.right, deleted = self._delete_recursive(node.right, task_id)
         else:
-            # Found the node to delete
+            deleted = True
             if node.left is None:
-                return node.right
+                return node.right, True
             elif node.right is None:
-                return node.left
+                return node.left, True
             else:
-                # Two children: get inorder successor (smallest in right subtree)
                 temp = self._min_value_node(node.right)
                 node.task_id = temp.task_id
                 node.task = temp.task
-                node.right = self._delete_recursive(node.right, temp.task_id)
-        
+                node.right, _ = self._delete_recursive(node.right, temp.task_id)
+
         if node is None:
-            return None
-        
+            return None, deleted
+
         self._update_height(node)
-        return self._balance(node)
+        return self._balance(node), deleted
     
     def _min_value_node(self, node):
         current = node
