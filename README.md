@@ -34,6 +34,7 @@ gestor_tareas/
 ├── test_gestor_tareas.py     # Suite de pruebas unitarias (Heap, AVL y TaskManager)
 ├── .gitignore                # Archivos excluidos del control de versiones
 └── README.md                 # Documentación del proyecto
+```
 
 ## Requisitos
 
