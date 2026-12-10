@@ -24,17 +24,16 @@ Aplicación de escritorio en Python para la gestión de tareas (CRUD) implementa
 ```text
 gestor_tareas/
 ├── Model/
-│   ├── Task.py           # Entidad Tarea y validaciones de entrada
-│   ├── BinaryHeap.py     # Implementación de Max-Heap por prioridad
-│   ├── AVLTree.py        # Implementación de Árbol AVL autoequilibrado por ID
-│   └── TaskManager.py    # Coordinación sincronizada entre Heap y AVL
+│   ├── Task.py               # Entidad Tarea y validaciones de entrada
+│   ├── BinaryHeap.py         # Implementación de Max-Heap por prioridad
+│   ├── AVLTree.py            # Implementación de Árbol AVL autoequilibrado por ID
+│   └── TaskManager.py        # Coordinación sincronizada entre Heap y AVL
 ├── View/
-│   └── TaskApp.py        # Interfaz gráfica de usuario con Tkinter
-├── main.py               # Punto de entrada de la aplicación
-├── .gitignore            # Archivos excluidos del control de versiones
-└── README.md             # Documentación del proyecto
-
-```
+│   └── TaskApp.py            # Interfaz gráfica de usuario con Tkinter
+├── main.py                   # Punto de entrada de la aplicación
+├── test_gestor_tareas.py     # Suite de pruebas unitarias (Heap, AVL y TaskManager)
+├── .gitignore                # Archivos excluidos del control de versiones
+└── README.md                 # Documentación del proyecto
 
 ## Requisitos
 
@@ -74,9 +73,14 @@ source gt_venv/bin/activate
 python main.py
 
 ```
+4. **Ejecución de las pruebas:**
+```bash
+python -m unittest test_gestor_tareas.py -v
+
+```
 
 
-4. **Desactivar el entorno virtual al finalizar (si fue activado):**
+5. **Desactivar el entorno virtual al finalizar (si fue activado):**
 ```bash
 deactivate
 
