@@ -1,2 +1,24 @@
+# Bytecode y archivos compilados de Python
 **/__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
 **/gt_venv/
+.venv/
+venv/
+env/
+ENV/
+
+# Cachés de pruebas unitarias
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editores e IDEs
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
